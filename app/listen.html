@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem('fmr-theme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+    <script>(function(){function fmrHint(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!/^sb-.*-auth-token$/.test(k||''))continue;var p=JSON.parse(localStorage.getItem(k)||'null');var s=p&&p.currentSession?p.currentSession:p;if(s&&(s.access_token||s.refresh_token))return s;}}catch(e){}return null;}if(!fmrHint()){var n=location.pathname.split('/').pop()+location.search;location.replace('login.html?next='+encodeURIComponent(n));}})();</script>
+    <title>Audiobook - FindMyRead</title>
+    <link rel="stylesheet" href="css/reader.css?v=20261231-8">
+    <link rel="stylesheet" href="css/listen.css?v=20261231-8">
+    <link rel="stylesheet" href="css/app.css?v=20261231-8">
+    <link rel="stylesheet" href="css/midnight-library.css?v=20261231-8">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="reader-shell">
+    <header class="reader-topbar">
+        <a class="reader-back" href="my-library.html?shelf=audiobooks">
+            <i class="fas fa-arrow-left"></i> My Library
+        </a>
+        <div class="reader-title">
+            <strong id="readerTitle">Loading audiobook…</strong>
+            <small id="readerAuthor" hidden></small>
+        </div>
+        <a class="reader-download" id="downloadLink" href="#" target="_blank" rel="noopener"
+           title="Download this audiobook" hidden>
+            <i class="fas fa-download"></i>
+        </a>
+        <span class="reader-format" id="formatBadge" hidden></span>
+    </header>
+
+    <main class="listen-main">
+        <div class="listen-card">
+            <div class="listen-cover" id="listenCover">
+                <i class="fas fa-headphones"></i>
+            </div>
+
+            <h1 id="listenTitle">Loading…</h1>
+            <p class="listen-meta" id="listenMeta"></p>
+            <p class="listen-status" id="listenStatus">Loading audiobook…</p>
+
+            <div id="listenError" hidden
+                 style="border:1px solid #7f1d1d;background:#2a1212;color:#fecaca;border-radius:0.7rem;padding:1rem;margin:0 0 1.5rem;">
+                <p id="listenErrorText" style="margin:0 0 0.8rem;"></p>
+                <button type="button" id="listenRetry"
+                        style="background:#f59e0b;border:none;color:#241a05;font:inherit;font-weight:600;border-radius:0.55rem;padding:0.55rem 1rem;cursor:pointer;">
+                    Try again
+                </button>
+                <a href="my-library.html?shelf=audiobooks"
+                   style="color:#fdba74;margin-left:0.9rem;">Back to My Library</a>
+            </div>
+
+            <audio id="audiobook" preload="metadata"></audio>
+
+            <div class="listen-progress">
+                <span id="currentTime">0:00</span>
+                <input type="range" id="seekBar" min="0" max="1000" value="0"
+                       aria-label="Seek" disabled>
+                <span id="durationTime">--:--</span>
+            </div>
+
+            <div class="listen-controls">
+                <button type="button" id="backBtn" title="Back 30 seconds" aria-label="Back 30 seconds" disabled>
+                    <i class="fas fa-rotate-left"></i><small>30</small>
+                </button>
+                <button type="button" id="playBtn" class="listen-play" title="Play" aria-label="Play" disabled>
+                    <i class="fas fa-play"></i>
+                </button>
+                <button type="button" id="forwardBtn" title="Forward 30 seconds" aria-label="Forward 30 seconds" disabled>
+                    <i class="fas fa-rotate-right"></i><small>30</small>
+                </button>
+            </div>
+
+            <div class="listen-options">
+                <label>
+                    Speed
+                    <select id="speedSelect" aria-label="Playback speed" disabled>
+                        <option value="0.75">0.75x</option>
+                        <option value="1" selected>1x</option>
+                        <option value="1.25">1.25x</option>
+                        <option value="1.5">1.5x</option>
+                        <option value="1.75">1.75x</option>
+                        <option value="2">2x</option>
+                    </select>
+                </label>
+                <label>
+                    Sleep timer
+                    <select id="sleepSelect" aria-label="Sleep timer" disabled>
+                        <option value="0" selected>Off</option>
+                        <option value="15">15 min</option>
+                        <option value="30">30 min</option>
+                        <option value="45">45 min</option>
+                        <option value="60">60 min</option>
+                    </select>
+                </label>
+                <button type="button" id="restartBtn" disabled>
+                    <i class="fas fa-backward-step"></i> Restart
+                </button>
+                <button type="button" id="finishBtn" disabled>
+                    <i class="fas fa-circle-check"></i> Mark finished
+                </button>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="js/config.js?v=20261231-8"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/common.js?v=20261231-8"></script>
+<script src="js/listen.js?v=20261231-8"></script>
+</body>
+</html>

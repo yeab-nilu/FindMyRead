@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem('fmr-theme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+    <script>(function(){function fmrHint(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!/^sb-.*-auth-token$/.test(k||''))continue;var p=JSON.parse(localStorage.getItem(k)||'null');var s=p&&p.currentSession?p.currentSession:p;if(s&&(s.access_token||s.refresh_token))return s;}}catch(e){}return null;}var s=fmrHint();if(s&&s.expires_at&&s.expires_at*1000>Date.now())location.replace('dashboard.html');})();</script>
+    <title>Sign Up - FindMyRead</title>
+    <link rel="stylesheet" href="css/style.css?v=20261231-8">
+    <link rel="stylesheet" href="css/app.css?v=20261231-8">
+    <link rel="stylesheet" href="css/pages.css?v=20261231-8">
+    <link rel="stylesheet" href="css/midnight-library.css?v=20261231-8">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <meta name="description" content="Create your FindMyRead account and start discovering amazing books.">
+</head>
+<body>
+    <div id="site-nav"></div>
+
+    <main class="main-content">
+        <div class="section">
+            <div class="container">
+                <div class="flex justify-center">
+                    <div class="card" style="max-width: 500px; width: 100%;">
+                        <div class="card-header text-center">
+                            <h2>Join FindMyRead</h2>
+                            <p>Create your account and start discovering amazing books</p>
+                        </div>
+
+                        <div class="card-body">
+                            <div id="registerAlert"></div>
+
+                            <form id="registerForm">
+                                <div class="grid grid-2">
+                                    <div class="form-group">
+                                        <label for="first_name" class="form-label">First Name</label>
+                                        <input type="text" id="first_name" name="first_name" class="form-input"
+                                               autocomplete="given-name">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="last_name" class="form-label">Last Name</label>
+                                        <input type="text" id="last_name" name="last_name" class="form-input"
+                                               autocomplete="family-name">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="username" class="form-label">Username *</label>
+                                    <input type="text" id="username" name="username" class="form-input"
+                                           autocomplete="username" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="email" class="form-label">Email *</label>
+                                    <input type="email" id="email" name="email" class="form-input"
+                                           autocomplete="email" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="password" class="form-label">Password *</label>
+                                    <input type="password" id="password" name="password" class="form-input"
+                                           autocomplete="new-password" required>
+                                    <div class="form-help">Must be at least 6 characters long</div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="confirm_password" class="form-label">Confirm Password *</label>
+                                    <input type="password" id="confirm_password" name="confirm_password" class="form-input"
+                                           autocomplete="new-password" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <span class="form-label">Favorite Genres</span>
+                                    <div id="favoriteGenres" class="genre-checks">
+                                        <p class="text-secondary text-sm">Loading genres…</p>
+                                    </div>
+                                    <div class="form-help">Pick a few so we can personalize your recommendations.</div>
+                                </div>
+
+                                <div class="form-group">
+                                    <button type="submit" id="registerSubmit" class="btn btn-primary w-full">
+                                        <i class="fas fa-user-plus"></i> Create Account
+                                    </button>
+                                </div>
+                            </form>
+
+                            <div class="text-center mt-3">
+                                <p>Already have an account? <a href="login.html">Sign in here</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="js/config.js?v=20261231-8"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="js/common.js?v=20261231-8"></script>
+    <script src="js/register.js?v=20261231-8"></script>
+</body>
+</html>

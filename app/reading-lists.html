@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem('fmr-theme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+    <script>(function(){function fmrHint(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!/^sb-.*-auth-token$/.test(k||''))continue;var p=JSON.parse(localStorage.getItem(k)||'null');var s=p&&p.currentSession?p.currentSession:p;if(s&&(s.access_token||s.refresh_token))return s;}}catch(e){}return null;}if(!fmrHint()){var n=location.pathname.split('/').pop()+location.search;location.replace('login.html?next='+encodeURIComponent(n));}})();</script>
+    <title>My Reading Lists - FindMyRead</title>
+    <link rel="stylesheet" href="css/style.css?v=20261231-8">
+    <link rel="stylesheet" href="css/app.css?v=20261231-8">
+    <link rel="stylesheet" href="css/my-library.css?v=20261231-8">
+    <link rel="stylesheet" href="css/cover-picker.css?v=20261231-8">
+    <link rel="stylesheet" href="css/pages.css?v=20261231-8">
+    <link rel="stylesheet" href="css/my-library-app.css?v=20261231-8">
+    <link rel="stylesheet" href="css/library-shell.css?v=20261231-8">
+    <link rel="stylesheet" href="css/midnight-library.css?v=20261231-8">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <meta name="description" content="Manage your FindMyRead reading lists: favorites, currently reading, want to read and finished books.">
+</head>
+<body>
+<div class="library-shell">
+    <aside class="library-sidebar" id="librarySidebar"></aside>
+
+    <main class="library-main">
+        <header class="library-topbar">
+            <div class="topbar-heading">
+                <h1>My Reading Lists</h1>
+                <p>Manage your personal book collections</p>
+            </div>
+            <button type="button" class="theme-toggle" data-theme-toggle
+                    aria-label="Switch theme"></button>
+        </header>
+
+        <div class="section">
+            <div class="container">
+
+                <!-- Reading Statistics -->
+                <div class="stats-grid" id="listStats">
+                    <div class="stat-card">
+                        <div class="stat-number">–</div>
+                        <div class="stat-label">Want to Read</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">–</div>
+                        <div class="stat-label">Currently Reading</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">–</div>
+                        <div class="stat-label">Finished</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">–</div>
+                        <div class="stat-label">Favorites</div>
+                    </div>
+                </div>
+
+                <!-- List Navigation -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="flex gap-2 flex-wrap list-tabs" id="listTabs" role="tablist"
+                             aria-label="Reading lists"></div>
+                    </div>
+                </div>
+
+                <!-- Current List -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 id="listHeading">Loading your lists…</h3>
+                    </div>
+                    <div class="card-body" id="listContent">
+                        <div class="fmr-skeletons" role="status" aria-label="Loading"><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+    <script src="js/config.js?v=20261231-8"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="js/common.js?v=20261231-8"></script>
+    <script src="js/library-shell.js?v=20261231-8"></script>
+    <script src="js/cover-picker.js?v=20261231-8"></script>
+    <script src="js/reading-lists.js?v=20261231-8"></script>
+</body>
+</html>

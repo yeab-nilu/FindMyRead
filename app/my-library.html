@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem('fmr-theme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+    <script>(function(){function fmrHint(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!/^sb-.*-auth-token$/.test(k||''))continue;var p=JSON.parse(localStorage.getItem(k)||'null');var s=p&&p.currentSession?p.currentSession:p;if(s&&(s.access_token||s.refresh_token))return s;}}catch(e){}return null;}if(!fmrHint()){var n=location.pathname.split('/').pop()+location.search;location.replace('login.html?next='+encodeURIComponent(n));}})();</script>
+    <title>My Library - FindMyRead</title>
+    <link rel="stylesheet" href="css/style.css?v=20261231-8">
+    <link rel="stylesheet" href="css/app.css?v=20261231-8">
+    <link rel="stylesheet" href="css/my-library.css?v=20261231-8">
+    <link rel="stylesheet" href="css/cover-picker.css?v=20261231-8">
+    <link rel="stylesheet" href="css/my-library-app.css?v=20261231-8">
+    <link rel="stylesheet" href="css/midnight-library.css?v=20261231-8">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="library-shell">
+
+    <aside class="library-sidebar">
+        <a class="library-logo" href="dashboard.html">FindMyRead</a>
+
+        <div class="sidebar-search">
+            <i class="fas fa-magnifying-glass"></i>
+            <input type="search" id="librarySearch" placeholder="Search" aria-label="Search my library">
+            <kbd>Ctrl+K</kbd>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebarNav">
+            <p class="sidebar-heading">Home</p>
+            <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+            <a href="dashboard.html"><i class="fas fa-house"></i> Dashboard</a>
+            <a href="books.html"><i class="fas fa-book"></i> All Books
+                <span class="sidebar-count" id="catalogCount"></span></a>
+            <a href="books.html?view=genres"><i class="fas fa-layer-group"></i> Genres</a>
+            <a href="recommendations.html"><i class="fas fa-wand-magic-sparkles"></i> Recommendations</a>
+            <a href="analytics.html"><i class="fas fa-chart-column"></i> Analytics</a>
+            <a href="reading-lists.html"><i class="fas fa-list"></i> My Lists</a>
+            <a href="import.html"><i class="fas fa-download"></i> Import Books</a>
+
+            <p class="sidebar-heading">Libraries</p>
+            <span id="libraryShelves"></span>
+
+            <p class="sidebar-heading">Shelves</p>
+            <span id="statusShelves"></span>
+
+            <span id="genreShelves"></span>
+        </nav>
+
+        <div class="sidebar-user" id="sidebarUser">
+            <span class="user-avatar" id="userAvatar">?</span>
+            <span class="user-meta">
+                <strong id="userDisplayName">Loading…</strong>
+                <small id="userUsername"></small>
+            </span>
+            <a href="#" id="logoutLink" title="Logout" aria-label="Logout">
+                <i class="fas fa-right-from-bracket"></i>
+            </a>
+        </div>
+    </aside>
+
+    <main class="library-main">
+        <header class="library-topbar">
+            <h1 id="shelfTitle">Library: My Reading</h1>
+
+            <button type="button" class="add-book-button" id="openUpload">
+                <i class="fas fa-plus"></i> Add book
+            </button>
+
+            <div class="topbar-tools">
+                <label class="sort-select" title="Sort books">
+                    <i class="fas fa-arrow-down-wide-narrow"></i>
+                    <select id="sortSelect" aria-label="Sort books">
+                        <option value="recent" selected>Recently added</option>
+                        <option value="title">Title</option>
+                        <option value="author">Author</option>
+                        <option value="rating">Rating</option>
+                    </select>
+                </label>
+                <label class="topbar-search">
+                    <i class="fas fa-magnifying-glass"></i>
+                    <input type="search" id="topbarSearch"
+                           placeholder="Title, Author, Genre, or ISBN..."
+                           aria-label="Search my library">
+                </label>
+                <button type="button" class="filter-button" id="filterButton"
+                        title="Search my library" aria-label="Search my library">
+                    <i class="fas fa-filter"></i>
+                </button>
+            </div>
+        </header>
+
+        <p class="library-summary" id="librarySummary"></p>
+
+        <div id="libraryContent">
+            <div class="fmr-skeletons" role="status" aria-label="Loading"><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div></div>
+        </div>
+    </main>
+</div>
+
+<!-- Change-cover picker modal markup is injected by js/cover-picker.js -->
+
+<div class="upload-modal-backdrop" id="uploadModal" hidden>
+    <div class="upload-modal" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+        <button type="button" class="upload-close" id="closeUploadX"
+                aria-label="Close upload form"><i class="fas fa-xmark"></i></button>
+        <h2 id="uploadTitle">Add a book to your library</h2>
+        <p class="upload-intro">PDF/EPUB to read, MP3/M4B to listen — private to your account.
+           Free-plan limit: 50&nbsp;MB per file.</p>
+        <form id="uploadForm">
+            <label class="upload-drop" for="bookFile">
+                <i class="fas fa-file-arrow-up"></i>
+                <span id="bookFileLabel">Choose a PDF, EPUB, MP3 or M4B file</span>
+            </label>
+            <input type="file" id="bookFile"
+                   accept=".pdf,.epub,.mp3,.m4b,application/pdf,application/epub+zip,audio/mpeg,audio/mp4">
+            <div class="upload-row">
+            <label class="upload-field">
+                Title <small>(optional)</small>
+                <input type="text" id="uploadBookTitle" maxlength="255" placeholder="Book title">
+            </label>
+            <label class="upload-field">
+                Author <small>(optional)</small>
+                <input type="text" id="uploadBookAuthor" maxlength="255" placeholder="Author name">
+            </label>
+            </div>
+            <div class="upload-row">
+            <label class="upload-field">
+                Genre
+                <select id="uploadGenre">
+                    <option value="">No genre yet</option>
+                </select>
+            </label>
+            <label class="upload-field">
+                Reading status
+                <select id="uploadStatus">
+                    <option value="want_to_read" selected>Want to Read</option>
+                    <option value="currently_reading">Currently Reading</option>
+                    <option value="read">Finished</option>
+                </select>
+            </label>
+            </div>
+            <label class="upload-check">
+                <input type="checkbox" id="uploadFavorite">
+                <span>Add to Favorites</span>
+            </label>
+            <div class="upload-progress-wrap" id="uploadProgressWrap" hidden>
+                <div class="upload-progress-track">
+                    <span class="upload-progress-fill" id="uploadProgressFill"></span>
+                </div>
+                <p class="upload-progress-text" id="uploadProgressText">Uploading…</p>
+            </div>
+            <div class="upload-actions">
+                <button type="button" class="upload-cancel" id="closeUpload">Cancel</button>
+                <button type="submit" class="upload-submit" id="uploadSubmit">
+                    <i class="fas fa-plus"></i> Add to My Library
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="library-toast" id="libraryToast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js?v=20261231-8"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/common.js?v=20261231-8"></script>
+<script src="js/cover-picker.js?v=20261231-8"></script>
+<script src="js/my-library.js?v=20261231-8"></script>
+</body>
+</html>

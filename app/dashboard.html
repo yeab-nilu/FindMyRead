@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem('fmr-theme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+    <script>(function(){function fmrHint(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!/^sb-.*-auth-token$/.test(k||''))continue;var p=JSON.parse(localStorage.getItem(k)||'null');var s=p&&p.currentSession?p.currentSession:p;if(s&&(s.access_token||s.refresh_token))return s;}}catch(e){}return null;}if(!fmrHint()){var n=location.pathname.split('/').pop()+location.search;location.replace('login.html?next='+encodeURIComponent(n));}})();</script>
+    <title>Dashboard - FindMyRead</title>
+    <link rel="stylesheet" href="css/style.css?v=20261231-8">
+    <link rel="stylesheet" href="css/app.css?v=20261231-8">
+    <link rel="stylesheet" href="css/my-library.css?v=20261231-8">
+    <link rel="stylesheet" href="css/pages.css?v=20261231-8">
+    <link rel="stylesheet" href="css/my-library-app.css?v=20261231-8">
+    <link rel="stylesheet" href="css/library-shell.css?v=20261231-8">
+    <link rel="stylesheet" href="css/dashboard.css?v=20261231-8">
+    <link rel="stylesheet" href="css/midnight-library.css?v=20261231-8">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <meta name="description" content="Your FindMyRead reading dashboard.">
+</head>
+<body>
+<div class="library-shell">
+    <aside class="library-sidebar" id="librarySidebar"></aside>
+    <main class="library-main">
+        <header class="library-topbar">
+            <div class="topbar-heading">
+                <h1 id="welcomeHeading">Welcome back!</h1>
+                <p>Here's what's happening with your reading journey.</p>
+            </div>
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"></button>
+        </header>
+
+        <div class="section dash-section">
+            <div class="container dash-container">
+                <section id="continueHero" class="dash-hero" aria-label="Continue reading">
+                    <div class="fmr-skeletons" role="status" aria-label="Loading your book"><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div><div class="fmr-skeleton-line"></div></div></div>
+                </section>
+                <section id="continueRowWrap" class="dash-block" hidden>
+                    <div class="dash-block-head"><h2>Also in progress</h2><a href="my-library.html?shelf=currently_reading">See all</a></div>
+                    <div id="continueRow" class="dash-scroll-row"></div>
+                </section>
+                <section class="dash-block">
+                    <div class="dash-block-head"><h2>Recommended for you</h2><a href="recommendations.html">See all</a></div>
+                    <div id="recRow" class="dash-scroll-row"><div class="fmr-skeletons" role="status" aria-label="Loading recommendations" style="flex:1"><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div></div></div></div>
+                </section>
+                <section class="dash-widgets">
+                    <div class="card dash-widget">
+                        <div class="card-header"><h3>This month's goal</h3><a href="analytics.html" class="btn btn-sm btn-outline">Analytics</a></div>
+                        <div class="card-body">
+                            <div class="dash-goal-nums"><span id="monthlyGoalText">–</span><span id="monthlyGoalPct">–%</span></div>
+                            <div class="goal-track"><div class="goal-fill" id="monthlyGoalBar" style="width:0%"></div></div>
+                            <p class="dash-muted" id="yearlyGoalText">Yearly goal: –</p>
+                        </div>
+                    </div>
+                    <div class="card dash-widget">
+                        <div class="card-header"><h3 id="miniCalTitle">Reading calendar</h3><a href="analytics.html" class="btn btn-sm btn-outline">Open</a></div>
+                        <div class="card-body"><div id="miniCalendar" class="dash-mini-cal"></div>
+                        <p class="dash-muted" id="miniCalNote"></p></div>
+                    </div>
+                    <div class="card dash-widget">
+                        <div class="card-header"><h3>Your shelves</h3><a href="reading-lists.html" class="btn btn-sm btn-outline">My Lists</a></div>
+                        <div class="card-body dash-shelves" id="shelfSummary"></div>
+                    </div>
+                    <div class="card dash-widget">
+                        <div class="card-header"><h3>Recently finished</h3><a href="reading-lists.html?list=read" class="btn btn-sm btn-outline">See all</a></div>
+                        <div class="card-body" id="recentFinished"><div class="fmr-skeleton-line" role="status" aria-label="Loading"></div><div class="fmr-skeleton-line short" style="margin-top:.6rem"></div></div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+</div>
+<script src="js/config.js?v=20261231-8"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="js/common.js?v=20261231-8"></script>
+    <script src="js/library-shell.js?v=20261231-8"></script>
+    <script src="js/recommendations-engine.js?v=20261231-8"></script>
+    <script src="js/dashboard.js?v=20261231-8"></script>
+</body>
+</html>

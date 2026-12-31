@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem('fmr-theme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+    <script>(function(){function fmrHint(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!/^sb-.*-auth-token$/.test(k||''))continue;var p=JSON.parse(localStorage.getItem(k)||'null');var s=p&&p.currentSession?p.currentSession:p;if(s&&(s.access_token||s.refresh_token))return s;}}catch(e){}return null;}if(!fmrHint()){var n=location.pathname.split('/').pop()+location.search;location.replace('login.html?next='+encodeURIComponent(n));}})();</script>
+    <title>Reader - FindMyRead</title>
+    <link rel="stylesheet" href="css/reader.css?v=20261231-8">
+    <link rel="stylesheet" href="css/app.css?v=20261231-8">
+    <link rel="stylesheet" href="css/midnight-library.css?v=20261231-8">
+    <!-- assets/vendor/nypl-reader.css is loaded by js/reader.js, together
+         with the reader bundle, once the book manifest is ready. -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto:wght@400;500;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="reader-shell">
+    <header class="reader-topbar">
+        <a class="reader-back" href="my-library.html?shelf=uploads">
+            <i class="fas fa-arrow-left"></i> My Library
+        </a>
+        <div class="reader-title">
+            <strong id="readerTitle">Opening your book…</strong>
+            <small id="readerAuthor" hidden></small>
+        </div>
+        <a class="reader-download" id="downloadLink" href="#" target="_blank" rel="noopener"
+           title="Download this book" aria-label="Download this book" hidden>
+            <i class="fas fa-download"></i>
+        </a>
+        <span class="reader-progress" id="readerProgress" hidden></span>
+        <span class="reader-format" id="formatBadge" hidden></span>
+    </header>
+
+    <!-- NYPL Web Reader mounts here for both PDF and EPUB books. -->
+    <div id="nyplReader" class="nypl-reader">
+        <p class="reader-loading" id="readerLoading">Opening your book in the NYPL Web Reader…</p>
+    </div>
+</div>
+
+<script src="js/config.js?v=20261231-8"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/common.js?v=20261231-8"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="js/reader.js?v=20261231-8"></script>
+</body>
+</html>

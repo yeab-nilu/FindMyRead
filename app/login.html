@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem('fmr-theme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+    <script>(function(){function fmrHint(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!/^sb-.*-auth-token$/.test(k||''))continue;var p=JSON.parse(localStorage.getItem(k)||'null');var s=p&&p.currentSession?p.currentSession:p;if(s&&(s.access_token||s.refresh_token))return s;}}catch(e){}return null;}var s=fmrHint();if(s&&s.expires_at&&s.expires_at*1000>Date.now()){var n=new URLSearchParams(location.search).get('next')||'';location.replace(/^[a-z0-9][a-z0-9-]*\.html(\?[^\s]*)?$/i.test(n)?n:'dashboard.html');}})();</script>
+    <title>Login - FindMyRead</title>
+    <link rel="stylesheet" href="css/style.css?v=20261231-8">
+    <link rel="stylesheet" href="css/app.css?v=20261231-8">
+    <link rel="stylesheet" href="css/pages.css?v=20261231-8">
+    <link rel="stylesheet" href="css/midnight-library.css?v=20261231-8">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <meta name="description" content="Sign in to your FindMyRead account.">
+</head>
+<body>
+    <div id="site-nav"></div>
+
+    <main class="main-content">
+        <div class="section">
+            <div class="container">
+                <div class="flex justify-center">
+                    <div class="card" style="max-width: 400px; width: 100%;">
+                        <div class="card-header text-center">
+                            <h2>Welcome Back</h2>
+                            <p>Sign in to your FindMyRead account</p>
+                        </div>
+
+                        <div class="card-body">
+                            <div id="loginAlert"></div>
+
+                            <form id="loginForm">
+                                <div class="form-group">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" id="email" name="email" class="form-input"
+                                           autocomplete="email" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="password" class="form-label">Password</label>
+                                    <input type="password" id="password" name="password" class="form-input"
+                                           autocomplete="current-password" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <button type="submit" id="loginSubmit" class="btn btn-primary w-full">
+                                        <i class="fas fa-sign-in-alt"></i> Sign In
+                                    </button>
+                                </div>
+                            </form>
+
+                            <div class="text-center mt-3">
+                                <p>Don't have an account? <a href="register.html">Sign up here</a></p>
+                                <p><a href="#" id="forgotPassword">Forgot your password?</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="js/config.js?v=20261231-8"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="js/common.js?v=20261231-8"></script>
+    <script src="js/login.js?v=20261231-8"></script>
+</body>
+</html>

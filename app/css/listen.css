@@ -1,0 +1,159 @@
+/* Audiobook player, matching the My Library dark/orange theme. */
+
+.listen-main {
+    display: flex;
+    justify-content: center;
+    padding: 2rem 1rem 3rem;
+}
+
+.listen-card {
+    width: min(560px, 100%);
+    background: #1e212b;
+    border: 1px solid #2b2f3c;
+    border-radius: 1rem;
+    padding: 2rem;
+    text-align: center;
+    color: #f5efe4;
+    font-family: Inter, sans-serif;
+}
+
+.listen-cover {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 1.5rem;
+    border-radius: 0.8rem;
+    background: linear-gradient(160deg, #33270f, #14161d);
+    border: 1px solid #3a3f4f;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 1rem;
+}
+
+.listen-cover i {
+    font-size: 3rem;
+    color: #f59e0b;
+}
+
+.listen-cover-title {
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    font-size: 0.95rem;
+}
+
+.listen-cover-author {
+    color: #b8b2a4;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+}
+
+.listen-card h1 {
+    font-size: 1.5rem;
+    margin: 0 0 0.35rem;
+}
+
+.listen-meta {
+    color: #b8b2a4;
+    margin: 0 0 0.5rem;
+}
+
+.listen-status {
+    color: #f59e0b;
+    min-height: 1.4em;
+    margin: 0 0 1.5rem;
+    font-size: 0.92rem;
+}
+
+.listen-progress {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    color: #b8b2a4;
+    font-size: 0.9rem;
+}
+
+.listen-progress input[type="range"] {
+    flex: 1;
+    accent-color: #f59e0b;
+    cursor: pointer;
+}
+
+.listen-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.listen-controls button {
+    background: none;
+    border: none;
+    color: #f5efe4;
+    font-size: 1.6rem;
+    cursor: pointer;
+    position: relative;
+}
+
+.listen-controls button small {
+    display: block;
+    font-size: 0.65rem;
+    color: #a8a294;
+    margin-top: 0.15rem;
+}
+
+.listen-controls .listen-play {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #f59e0b;
+    color: #241a05;
+    font-size: 1.8rem;
+}
+
+.listen-controls .listen-play:hover {
+    background: #fbbf24;
+}
+
+.listen-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    align-items: end;
+}
+
+.listen-options label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    color: #b8b2a4;
+    text-align: left;
+}
+
+.listen-options select,
+.listen-options button {
+    background: #101218;
+    border: 1px solid #3a3f4f;
+    border-radius: 0.55rem;
+    color: #f5efe4;
+    font: inherit;
+    font-size: 0.9rem;
+    padding: 0.55rem 0.8rem;
+    cursor: pointer;
+}
+
+.listen-options button:hover {
+    border-color: #f59e0b;
+}
+
+.listen-cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0.7rem;
+}

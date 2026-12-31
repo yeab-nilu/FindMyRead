@@ -1,0 +1,10 @@
+{
+  "name": "findmyread-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "FindMyRead static HTML/CSS/JS app backed by Supabase. Run: npm run dev",
+  "scripts": {
+    "dev": "npx --yes http-server . -p 3000 -c-1",
+    "start": "npx --yes http-server . -p 3000 -c-1"
+  }
+}

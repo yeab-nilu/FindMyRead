@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem('fmr-theme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+    <script>(function(){function fmrHint(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!/^sb-.*-auth-token$/.test(k||''))continue;var p=JSON.parse(localStorage.getItem(k)||'null');var s=p&&p.currentSession?p.currentSession:p;if(s&&(s.access_token||s.refresh_token))return s;}}catch(e){}return null;}var s=fmrHint();document.documentElement.classList.add(s?'fmr-auth':'fmr-guest');})();</script>
+    <title>Book Details - FindMyRead</title>
+    <link rel="stylesheet" href="css/style.css?v=20261231-8">
+    <link rel="stylesheet" href="css/app.css?v=20261231-8">
+    <link rel="stylesheet" href="css/my-library.css?v=20261231-8">
+    <link rel="stylesheet" href="css/cover-picker.css?v=20261231-8">
+    <link rel="stylesheet" href="css/pages.css?v=20261231-8">
+    <link rel="stylesheet" href="css/my-library-app.css?v=20261231-8">
+    <link rel="stylesheet" href="css/library-shell.css?v=20261231-8">
+    <link rel="stylesheet" href="css/midnight-library.css?v=20261231-8">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <meta name="description" content="Book details, reviews and similar books on FindMyRead.">
+</head>
+<body>
+<div id="site-nav"></div>
+<div class="library-shell">
+    <aside class="library-sidebar" id="librarySidebar"></aside>
+    <main class="library-main">
+        <header class="library-topbar">
+            <a class="back-to-books" id="backToBooks" href="books.html">
+                <i class="fas fa-arrow-left"></i> Back to Books</a>
+            <div class="topbar-heading">
+                <h1>Book Details</h1>
+                <p>Reviews, lists and similar books</p>
+            </div>
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"></button>
+        </header>
+
+        <div class="section">
+            <div class="container">
+                <div id="bookDetails">
+                    <div class="fmr-skeletons" role="status" aria-label="Loading"><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div></div>
+                </div>
+
+                <!-- Rate & Review (logged-in users) -->
+                <div class="card mt-6" id="reviewFormCard" hidden>
+                    <div class="card-header">
+                        <h3 id="reviewFormHeading">Rate &amp; Review</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="reviewForm">
+                            <div class="form-group">
+                                <span class="form-label">Your rating</span>
+                                <div class="rate-stars" id="rateStars" role="radiogroup" aria-label="Your rating"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="reviewText" class="form-label">Your review</label>
+                                <textarea id="reviewText" class="form-textarea" rows="4"
+                                          placeholder="What did you think of this book?"></textarea>
+                            </div>
+                            <div class="flex gap-2">
+                                <button type="submit" id="reviewSubmit" class="btn btn-primary">
+                                    <i class="fas fa-star"></i> Save Review
+                                </button>
+                                <button type="button" id="reviewDelete" class="btn btn-outline" hidden>
+                                    <i class="fas fa-trash"></i> Delete my review
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Reviews Section -->
+                <div class="card mt-6" id="reviewsCard" hidden>
+                    <div class="card-header">
+                        <h3>Reviews</h3>
+                    </div>
+                    <div class="card-body" id="reviewsBody"></div>
+                </div>
+
+                <!-- Similar Books -->
+                <div class="card mt-6" id="similarCard" hidden>
+                    <div class="card-header">
+                        <h3>Similar Books</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="similarBooks" class="grid grid-4"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+    </main>
+</div>
+<div id="site-footer"></div>
+<script src="js/config.js?v=20261231-8"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="js/common.js?v=20261231-8"></script>
+    <script src="js/library-shell.js?v=20261231-8"></script>
+    <script src="js/cover-picker.js?v=20261231-8"></script>
+    <script src="js/book-details.js?v=20261231-8"></script>
+</body>
+</html>

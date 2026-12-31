@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem('fmr-theme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+    <script>(function(){function fmrHint(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!/^sb-.*-auth-token$/.test(k||''))continue;var p=JSON.parse(localStorage.getItem(k)||'null');var s=p&&p.currentSession?p.currentSession:p;if(s&&(s.access_token||s.refresh_token))return s;}}catch(e){}return null;}var s=fmrHint();var q=new URLSearchParams(location.search);if(s&&s.expires_at&&s.expires_at*1000>Date.now()&&q.get('stay')!=='1')location.replace('dashboard.html');})();</script>
+    <title>Home - FindMyRead</title>
+    <link rel="stylesheet" href="css/style.css?v=20261231-8">
+    <link rel="stylesheet" href="css/app.css?v=20261231-8">
+    <link rel="stylesheet" href="css/pages.css?v=20261231-8">
+    <link rel="stylesheet" href="css/midnight-library.css?v=20261231-8">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <meta name="description" content="FindMyRead - Discover your next favorite book with our intelligent recommendation system. Browse thousands of books, read reviews, and get personalized suggestions.">
+</head>
+<body>
+    <div id="site-nav"></div>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Discover Your Next Favorite Book</h1>
+                    <p>Get personalized book recommendations based on your reading preferences and discover amazing stories from our curated collection.</p>
+
+                    <div class="search-container">
+                        <form action="books.html" method="GET" class="search-form">
+                            <input type="text" name="q" class="search-bar" placeholder="Search for books, authors, or genres..." required>
+                            <button type="submit" class="search-btn" aria-label="Search">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Books Section -->
+        <section class="section">
+            <div class="container">
+                <div class="text-center mb-4">
+                    <h2>Featured Books</h2>
+                    <p>Handpicked recommendations from our collection</p>
+                </div>
+
+                <div id="featuredBooks" class="grid grid-3">
+                    <div class="fmr-skeletons" role="status" aria-label="Loading"><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div></div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="books.html" class="btn btn-primary">
+                        <i class="fas fa-book"></i> Browse All Books
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Genres Section -->
+        <section class="section" style="background: var(--bg-primary);">
+            <div class="container">
+                <div class="text-center mb-4">
+                    <h2>Popular Genres</h2>
+                    <p>Explore books by category</p>
+                </div>
+
+                <div id="popularGenres" class="grid grid-4">
+                    <div class="fmr-skeletons" role="status" aria-label="Loading"><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Reviews Section (shown when reviews exist) -->
+        <section class="section" id="recentReviewsSection" hidden>
+            <div class="container">
+                <div class="text-center mb-4">
+                    <h2>Recent Reviews</h2>
+                    <p>What our readers are saying</p>
+                </div>
+
+                <div id="recentReviews" class="grid grid-3"></div>
+            </div>
+        </section>
+
+        <!-- Call to Action Section -->
+        <section class="section" style="background: var(--bg-dark); border-top: 1px solid var(--border-color);">
+            <div class="container text-center">
+                <h2>Ready to Find Your Next Great Read?</h2>
+                <p class="mb-4">Join thousands of readers who have discovered their favorite books through our recommendation system.</p>
+                <span id="ctaAction">
+                    <a href="register.html" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </a>
+                </span>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="js/config.js?v=20261231-8"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="js/common.js?v=20261231-8"></script>
+    <script src="js/index.js?v=20261231-8"></script>
+</body>
+</html>

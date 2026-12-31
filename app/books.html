@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem('fmr-theme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+    <script>(function(){function fmrHint(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!/^sb-.*-auth-token$/.test(k||''))continue;var p=JSON.parse(localStorage.getItem(k)||'null');var s=p&&p.currentSession?p.currentSession:p;if(s&&(s.access_token||s.refresh_token))return s;}}catch(e){}return null;}var s=fmrHint();document.documentElement.classList.add(s?'fmr-auth':'fmr-guest');})();</script>
+    <title>Books - FindMyRead</title>
+    <link rel="stylesheet" href="css/style.css?v=20261231-8">
+    <link rel="stylesheet" href="css/app.css?v=20261231-8">
+    <link rel="stylesheet" href="css/my-library.css?v=20261231-8">
+    <link rel="stylesheet" href="css/pages.css?v=20261231-8">
+    <link rel="stylesheet" href="css/my-library-app.css?v=20261231-8">
+    <link rel="stylesheet" href="css/library-shell.css?v=20261231-8">
+    <link rel="stylesheet" href="css/midnight-library.css?v=20261231-8">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <meta name="description" content="Browse and search the FindMyRead book collection.">
+</head>
+<body>
+<div id="site-nav"></div>
+<div class="library-shell">
+    <aside class="library-sidebar" id="librarySidebar"></aside>
+    <main class="library-main">
+        <header class="library-topbar">
+            <div class="topbar-heading">
+                <p id="genreBack" hidden><a href="books.html?view=genres">&larr; All Genres</a></p>
+                <h1 id="booksHeading">Browse Books</h1>
+                <p id="booksSubheading">Discover amazing books from our collection</p>
+            </div>
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"></button>
+        </header>
+
+        <div class="section">
+            <div class="container">
+
+                <!-- Genre grid (?view=genres) -->
+                <div id="genreGridSection" hidden>
+                    <div id="genreGrid" class="grid grid-3 mb-4">
+                        <div class="fmr-skeletons" role="status" aria-label="Loading"><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div></div>
+                    </div>
+                </div>
+
+                <!-- Search and Filters -->
+                <div class="card mb-4" id="filterCard">
+                    <div class="card-body">
+                        <form method="GET" action="books.html" class="grid grid-3 gap-3">
+                            <div class="form-group">
+                                <label for="q" class="form-label">Search</label>
+                                <input type="text" id="q" name="q" class="form-input"
+                                       placeholder="Search books, authors...">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="genre" class="form-label">Genre</label>
+                                <select id="genre" name="genre" class="form-select">
+                                    <option value="">All Genres</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="sort" class="form-label">Sort By</label>
+                                <select id="sort" name="sort" class="form-select">
+                                    <option value="rating">Highest Rated</option>
+                                    <option value="reviews">Most Reviewed</option>
+                                    <option value="newest">Recently Added</option>
+                                    <option value="title">Title A-Z</option>
+                                    <option value="author">Author A-Z</option>
+                                    <option value="year">Newest First</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group flex items-end">
+                                <button type="submit" class="btn btn-primary w-full">
+                                    <i class="fas fa-search"></i> Search
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Results Info -->
+                <div class="flex justify-between items-center mb-4" id="resultsRow">
+                    <p class="text-secondary" id="resultsInfo">Loading books…</p>
+                    <span id="recommendationsLink"></span>
+                </div>
+
+                <!-- Books Grid -->
+                <div id="booksGrid" class="grid grid-3">
+                    <div class="fmr-skeletons" role="status" aria-label="Loading"><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div><div class="fmr-skeleton-card"><div class="fmr-skeleton-cover"></div><div class="fmr-skeleton-line"></div><div class="fmr-skeleton-line short"></div></div></div>
+                </div>
+
+                <!-- Pagination -->
+                <div id="pagination" class="pagination"></div>
+            </div>
+        </div>
+    
+    </main>
+</div>
+<div id="site-footer"></div>
+<script src="js/config.js?v=20261231-8"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="js/common.js?v=20261231-8"></script>
+    <script src="js/library-shell.js?v=20261231-8"></script>
+    <script src="js/books.js?v=20261231-8"></script>
+</body>
+</html>
